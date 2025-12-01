@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>8 CSS Grid layout</title>
+<style>
+  :root{
+    --gap: 10px;
+    --bg: #232844;
+    --panel-bg: #1d2750;
+    --green: #6cc24a;
+    --red: #e53935;
+    --yellow: #f4b400;
+  }
+
+  body{
+    margin: 20px;
+    background: #0f1230;
+    font-family: system-ui, Arial, sans-serif;
+    display:flex;
+    justify-content:center;
+  }
+
+  .frame{
+    background: var(--bg);
+    padding: 14px;
+    border: 2px solid rgba(255,255,255,0.06);
+  }
+
+  .grid {
+    width: 900px;
+    height: 420px;
+    background: var(--panel-bg);
+    padding: 18px;
+    box-sizing: border-box;
+    display: grid;
+    gap: var(--gap);
+
+    
+    grid-template-columns: 160px 1fr 1fr 160px;
+
+ 
+    grid-template-rows: 1fr 1fr 1fr;
+
+   
+    grid-template-areas:
+      "left top   top    topright"
+      "left yellow red    right"
+      "left red2   yellow2 right";
+  }
+
+  .box{
+     box-shadow: 0 3px 0 rgba(0,0,0,0.25) inset;
+      border-radius:4px;
+       display:flex;
+        align-items:center;
+         justify-content:center; 
+         font-weight:700; 
+         font-size:16px;
+          padding:8px; 
+          color:#111;
+         }
+
+ 
+  .left      { 
+    grid-area: left;  
+        background: var(--green);
+       }  
+  .top       {
+     grid-area: top;    
+       background: var(--green);
+       }  
+  .topright  { 
+    grid-area: topright; 
+     background: var(--red);
+     }    
+  .right     {
+     grid-area: right;  
+        background: var(--green);
+       }  
+
+  .yellow    {
+     grid-area: yellow; 
+        background: var(--yellow);
+       }  
+  .red       {
+     grid-area: red; 
+           background: var(--red);
+           }     
+  .red2      {
+     grid-area: red2; 
+          background: var(--red);
+         }   
+  .yellow2   {
+     grid-area: yellow2; 
+       background: var(--yellow);
+       }  
+
+ 
+  @media (max-width: 760px){
+    .grid{
+      width: 100%;
+      grid-template-columns: 1fr;
+      grid-template-rows: repeat(8,120px);
+      grid-template-areas:
+        "left"
+        "top"
+        "topright"
+        "right"
+        "yellow"
+        "red"
+        "red2"
+        "yellow2";
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <div class="grid">
+      <div class="box left"></div>
+      <div class="box top"></div>
+      <div class="box topright"></div>
+
+      <div class="box yellow"></div>
+      <div class="box red"></div>
+      <div class="box right"></div>
+
+      <div class="box red2"></div>
+      <div class="box yellow2"></div>
+    </div>
+  </div>
+</body>
+</html>
+
